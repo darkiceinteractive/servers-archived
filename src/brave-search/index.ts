@@ -85,9 +85,11 @@ if (!BRAVE_API_KEY) {
   process.exit(1);
 }
 
+// Rate limits configurable via environment variables
+// Defaults match Free tier; Base tier users can set BRAVE_RATE_LIMIT_PER_SECOND=20
 const RATE_LIMIT = {
-  perSecond: 1,
-  perMonth: 15000
+  perSecond: parseInt(process.env.BRAVE_RATE_LIMIT_PER_SECOND || '1', 10),
+  perMonth: parseInt(process.env.BRAVE_RATE_LIMIT_PER_MONTH || '15000', 10)
 };
 
 let requestCount = {

@@ -34,6 +34,18 @@ An MCP server implementation that integrates the Brave Search API, providing bot
 2. Choose a plan (Free tier available with 2,000 queries/month)
 3. Generate your API key [from the developer dashboard](https://api-dashboard.search.brave.com/app/keys)
 
+### Rate Limit Configuration
+
+The server includes client-side rate limiting that can be configured via environment variables. By default, it uses Free tier limits (1 request/second). If you have a paid plan, configure higher limits:
+
+| Plan | Rate Limit | Environment Variable |
+|------|------------|---------------------|
+| Free | 1 req/s | Default |
+| Base | 20 req/s | `BRAVE_RATE_LIMIT_PER_SECOND=20` |
+| Pro | Unlimited | `BRAVE_RATE_LIMIT_PER_SECOND=1000` |
+
+You can also configure monthly limits with `BRAVE_RATE_LIMIT_PER_MONTH` (default: 15000).
+
 ### Usage with Claude Desktop
 
 Add this to your `claude_desktop_config.json`:
